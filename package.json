@@ -1,0 +1,15 @@
+{
+  "name": "nodebb-theme-vbulletin",
+  "version": "1.0.0",
+  "description": "Classic vBulletin-style forum theme for NodeBB",
+  "main": "lib/theme.js",
+  "keywords": ["nodebb", "theme", "vbulletin", "classic", "forum"],
+  "license": "MIT",
+  "author": {
+    "name": "nic"
+  },
+  "dependencies": {},
+  "nbbpm": {
+    "compatibility": "^4.0.0"
+  }
+}

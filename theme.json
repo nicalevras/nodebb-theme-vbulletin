@@ -1,0 +1,7 @@
+{
+  "id": "nodebb-theme-vbulletin",
+  "name": "vBulletin Classic",
+  "description": "Classic vBulletin-style forum layout with top navigation, table-style category rows, no sidebars, and a clean flat aesthetic.",
+  "url": "https://github.com/nic/nodebb-theme-vbulletin",
+  "baseTheme": "nodebb-theme-harmony"
+}

@@ -1,0 +1,696 @@
+// ==========================================================================
+// UNNODEBB — vBulletin Classic Theme for NodeBB
+// ==========================================================================
+
+// ----- Variables -----
+$font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+$font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+
+$cathead-bg: #3e3e3e;
+$cathead-fg: #ffffff;
+$cathead-border: #3e3e3e;
+
+$topnav-bg: #2b2b2b;
+$topnav-fg: #cccccc;
+$topnav-link: #ffffff;
+$topnav-link-hover: #ffcc00;
+$topnav-height: 44px;
+
+$body-bg: #e8e8e8;
+$content-bg: #ffffff;
+$row-alt: #f5f5f5;
+$row-main: #ffffff;
+$row-hover: #ebebeb;
+
+$border: #c0c0c0;
+$border-light: #d8d8d8;
+
+$text-primary: #333333;
+$text-secondary: #666666;
+$text-link: #0044aa;
+$text-link-hover: #ff6600;
+
+$forum-max-width: 960px;
+
+// ----- Base -----
+html, body {
+	font-family: $font-sans;
+	background-color: $body-bg;
+	color: $text-primary;
+	font-size: 13px;
+	line-height: 1.4;
+	-webkit-font-smoothing: antialiased;
+}
+
+// Kill ALL rounded corners
+*, *::before, *::after {
+	border-radius: 0 !important;
+}
+
+a {
+	color: $text-link;
+	text-decoration: none;
+
+	&:hover {
+		color: $text-link-hover;
+		text-decoration: underline;
+	}
+}
+
+// Kill sidebars from parent theme
+nav.sidebar,
+.sidebar-left,
+.sidebar-right,
+[component="sidebar/left"],
+[component="sidebar/right"],
+.sidebar-toggle,
+.sidebar-toggle-container,
+.layout-container > nav {
+	display: none !important;
+	width: 0 !important;
+	height: 0 !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	border: none !important;
+	overflow: hidden !important;
+	position: absolute !important;
+	left: -9999px !important;
+}
+
+body .layout-container {
+	display: block !important;
+	width: 100% !important;
+	max-width: 100% !important;
+}
+
+// Kill bottom bar
+[component="bottombar"],
+.fixed-bottom.d-lg-none {
+	display: none !important;
+}
+
+// Hide sidebar columns in inherited templates
+.row.flex-fill > .col-lg-3 {
+	display: none !important;
+	width: 0 !important;
+	flex: 0 0 0% !important;
+	max-width: 0 !important;
+	padding: 0 !important;
+	overflow: hidden !important;
+}
+
+.row.flex-fill > .col-lg-12 {
+	flex: 0 0 100% !important;
+	max-width: 100% !important;
+}
+
+// ==========================================================================
+// TOP NAVIGATION BAR
+// ==========================================================================
+.vb-topnav {
+	background: linear-gradient(to bottom, #4a4a4a 0%, #2b2b2b 50%, #1a1a1a 100%);
+	border-bottom: 2px solid #000000;
+	position: sticky;
+	top: 0;
+	z-index: 1050;
+	width: 100%;
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.vb-topnav-inner {
+	display: flex;
+	align-items: center;
+	max-width: $forum-max-width;
+	margin: 0 auto;
+	height: $topnav-height;
+	padding: 0 8px;
+	gap: 0;
+}
+
+// Brand
+.vb-brand {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 0 16px 0 8px;
+	height: 100%;
+	color: $topnav-link;
+	text-decoration: none;
+	border-right: 1px solid rgba(255, 255, 255, 0.1);
+
+	&:hover {
+		text-decoration: none;
+		color: $topnav-link;
+	}
+}
+
+.vb-brand-logo {
+	height: 24px;
+	width: auto;
+}
+
+.vb-brand-text {
+	font-size: 14px;
+	font-weight: 700;
+	color: $topnav-link;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	white-space: nowrap;
+}
+
+// Navigation Links
+.vb-nav-links {
+	display: flex;
+	align-items: center;
+	gap: 0;
+	height: 100%;
+	flex: 1;
+}
+
+.vb-nav-link {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	padding: 0 12px;
+	height: 100%;
+	color: $topnav-fg;
+	font-size: 12px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.03em;
+	text-decoration: none;
+	white-space: nowrap;
+	border-bottom: 2px solid transparent;
+	transition: color 100ms, border-color 100ms;
+
+	&:hover {
+		color: $topnav-link-hover;
+		text-decoration: none;
+		border-bottom-color: $topnav-link-hover;
+	}
+
+	&.active {
+		color: $topnav-link-hover;
+		border-bottom-color: $topnav-link-hover;
+	}
+
+	i {
+		font-size: 12px;
+	}
+}
+
+// Right side
+.vb-nav-right {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	height: 100%;
+	margin-left: auto;
+	border-left: 1px solid rgba(255, 255, 255, 0.1);
+	padding-left: 8px;
+}
+
+// Search
+.vb-search-form {
+	display: flex;
+	align-items: center;
+}
+
+.vb-search-input {
+	padding: 3px 8px;
+	font-size: 11px;
+	border: 1px solid rgba(255, 255, 255, 0.2);
+	background: rgba(255, 255, 255, 0.1);
+	color: #ffffff;
+	width: 140px;
+	outline: none;
+	font-family: $font-sans;
+
+	&::placeholder {
+		color: rgba(255, 255, 255, 0.5);
+	}
+
+	&:focus {
+		background: rgba(255, 255, 255, 0.15);
+		border-color: rgba(255, 255, 255, 0.4);
+	}
+}
+
+.vb-nav-auth {
+	padding: 0 8px;
+	font-size: 11px;
+}
+
+.vb-nav-register {
+	border: 1px solid rgba(255, 255, 255, 0.3);
+	padding: 2px 10px;
+	margin-left: 4px;
+}
+
+// ==========================================================================
+// MAIN CONTENT
+// ==========================================================================
+.vb-main {
+	display: flex;
+	flex-direction: column;
+	min-height: calc(100vh - #{$topnav-height} - 40px);
+}
+
+.vb-content {
+	max-width: $forum-max-width;
+	width: 100%;
+	margin: 8px auto;
+	padding: 0 8px;
+}
+
+// Also style the inherited #panel/#content for pages we don't override
+main#panel {
+	margin: 0 !important;
+	padding: 0 !important;
+	width: 100% !important;
+
+	.container-lg {
+		max-width: $forum-max-width !important;
+		padding: 0 8px !important;
+	}
+}
+
+// ==========================================================================
+// FORUM TABLE — vBulletin classic
+// ==========================================================================
+.vb-forum-table {
+	border: 1px solid $border;
+	background-color: $content-bg;
+	overflow: hidden;
+}
+
+// Table Header Row
+.vb-table-head {
+	display: flex;
+	align-items: center;
+	background: linear-gradient(to bottom, #5a5a5a 0%, #3e3e3e 50%, #2d2d2d 100%);
+	color: $cathead-fg;
+	font-size: 11px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	padding: 0;
+	height: 30px;
+	border-bottom: 1px solid #000000;
+}
+
+.vb-col-forum {
+	flex: 1 1 50%;
+	padding: 0 12px;
+	min-width: 0;
+}
+
+.vb-col-stats {
+	flex: 0 0 70px;
+	text-align: center;
+	padding: 0 4px;
+}
+
+.vb-col-lastpost {
+	flex: 0 0 200px;
+	padding: 0 12px;
+}
+
+// Table Body
+.vb-table-body {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+// Table Row
+.vb-table-row {
+	display: flex;
+	align-items: center;
+	border-bottom: 1px solid $border-light;
+	padding: 6px 0;
+	margin: 0;
+	min-height: 42px;
+	background-color: $row-main;
+
+	&:nth-child(even) {
+		background-color: $row-alt;
+	}
+
+	&:last-child {
+		border-bottom: none;
+	}
+
+	&:hover {
+		background-color: $row-hover;
+	}
+}
+
+// Forum Column — icon + title
+.vb-table-row .vb-col-forum {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.vb-forum-icon {
+	flex-shrink: 0;
+	width: 24px;
+	height: 24px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	.icon {
+		width: 24px !important;
+		height: 24px !important;
+		font-size: 12px !important;
+	}
+}
+
+.vb-forum-info {
+	flex: 1;
+	min-width: 0;
+}
+
+.vb-forum-title {
+	font-size: 13px;
+	font-weight: 600;
+	margin: 0;
+	padding: 0;
+	line-height: 1.3;
+
+	a {
+		color: $text-link;
+		text-decoration: none;
+		font-size: 13px;
+
+		&:hover {
+			color: $text-link-hover;
+			text-decoration: underline;
+		}
+	}
+}
+
+.vb-forum-desc {
+	font-size: 11px;
+	color: $text-secondary;
+	margin-top: 1px;
+	line-height: 1.2;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+// Stats Column
+.vb-stat-number {
+	font-size: 12px;
+	font-weight: 600;
+	color: $text-primary;
+}
+
+// Last Post Column
+.vb-lastpost-content {
+	font-size: 11px;
+	color: $text-secondary;
+	line-height: 1.3;
+
+	a {
+		color: $text-link;
+		font-size: 11px;
+
+		&:hover {
+			color: $text-link-hover;
+		}
+	}
+}
+
+.vb-no-posts {
+	font-size: 11px;
+	color: #999;
+}
+
+// ==========================================================================
+// BREADCRUMBS
+// ==========================================================================
+.breadcrumb,
+[component="breadcrumb"] {
+	background-color: $row-alt !important;
+	border: 1px solid $border !important;
+	padding: 4px 12px !important;
+	margin-bottom: 4px !important;
+	font-size: 11px !important;
+	color: $text-secondary !important;
+
+	a {
+		color: $text-link !important;
+	}
+}
+
+// ==========================================================================
+// CARDS (used in inherited templates)
+// ==========================================================================
+.card {
+	background-color: $content-bg !important;
+	border: 1px solid $border !important;
+	box-shadow: none !important;
+}
+
+.card-header {
+	background: linear-gradient(to bottom, #5a5a5a 0%, #3e3e3e 50%, #2d2d2d 100%) !important;
+	color: $cathead-fg !important;
+	font-weight: 600 !important;
+	font-size: 11px !important;
+	text-transform: uppercase !important;
+	letter-spacing: 0.05em !important;
+	padding: 6px 12px !important;
+	border-bottom: 1px solid #000 !important;
+}
+
+// ==========================================================================
+// BUTTONS
+// ==========================================================================
+.btn, .btn-primary {
+	background: linear-gradient(to bottom, #5a5a5a 0%, #3e3e3e 50%, #2d2d2d 100%) !important;
+	color: $cathead-fg !important;
+	border: 1px solid #000 !important;
+	padding: 4px 14px !important;
+	font-weight: 600 !important;
+	font-size: 11px !important;
+	text-transform: uppercase !important;
+	letter-spacing: 0.03em !important;
+	box-shadow: none !important;
+
+	&:hover {
+		opacity: 0.9 !important;
+		transform: none !important;
+		box-shadow: none !important;
+		color: $cathead-fg !important;
+	}
+}
+
+.btn-secondary, .btn-default, .btn-light {
+	background: $row-alt !important;
+	color: $text-primary !important;
+	border: 1px solid $border !important;
+}
+
+// ==========================================================================
+// FORMS
+// ==========================================================================
+input, textarea, select, .form-control {
+	border: 1px solid $border !important;
+	background-color: $content-bg !important;
+	color: $text-primary !important;
+	font-size: 12px !important;
+	padding: 4px 8px !important;
+	font-family: $font-sans !important;
+
+	&:focus {
+		outline: none !important;
+		border-color: $text-link !important;
+		box-shadow: 0 0 0 2px rgba($text-link, 0.15) !important;
+	}
+}
+
+// ==========================================================================
+// TAGS / BADGES
+// ==========================================================================
+.tag, .badge, .label {
+	font-size: 10px !important;
+	background-color: $row-alt !important;
+	color: $text-secondary !important;
+	border: 1px solid $border !important;
+	padding: 1px 6px !important;
+	font-weight: 500 !important;
+}
+
+// ==========================================================================
+// DROPDOWNS
+// ==========================================================================
+.dropdown-menu {
+	background-color: $content-bg !important;
+	border: 1px solid $border !important;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15) !important;
+
+	a:hover {
+		background-color: $row-hover !important;
+	}
+}
+
+// ==========================================================================
+// FOOTER
+// ==========================================================================
+.vb-footer {
+	background: linear-gradient(to bottom, #4a4a4a 0%, #2b2b2b 50%, #1a1a1a 100%);
+	color: rgba(255, 255, 255, 0.6);
+	border-top: 2px solid #000000;
+	padding: 8px 0;
+	font-size: 11px;
+	text-align: center;
+}
+
+.vb-footer-inner {
+	max-width: $forum-max-width;
+	margin: 0 auto;
+
+	a {
+		color: rgba(255, 255, 255, 0.8);
+		text-decoration: underline;
+	}
+}
+
+// Also style inherited footer
+footer, #footer {
+	background: linear-gradient(to bottom, #4a4a4a 0%, #2b2b2b 50%, #1a1a1a 100%) !important;
+	color: rgba(255, 255, 255, 0.6) !important;
+	border-top: 2px solid #000000 !important;
+	padding: 8px 0 !important;
+	font-size: 11px !important;
+	text-align: center !important;
+
+	a { color: rgba(255, 255, 255, 0.8) !important; }
+}
+
+// ==========================================================================
+// ICONS
+// ==========================================================================
+.fa { color: $text-secondary !important; }
+.vb-topnav .fa { color: inherit !important; }
+.vb-footer .fa, footer .fa { color: inherit !important; }
+
+// ==========================================================================
+// PAGINATION
+// ==========================================================================
+.pagination .page-link {
+	border: 1px solid $border !important;
+	color: $text-link !important;
+	font-size: 11px !important;
+	padding: 2px 8px !important;
+}
+
+.pagination .page-item.active .page-link {
+	background: linear-gradient(to bottom, #5a5a5a, #3e3e3e) !important;
+	color: $cathead-fg !important;
+	border-color: #000 !important;
+}
+
+// ==========================================================================
+// POST CONTENT
+// ==========================================================================
+.post-content {
+	color: $text-primary !important;
+	font-size: 13px !important;
+	line-height: 1.5 !important;
+}
+
+// ==========================================================================
+// TOPIC LIST (inherited category.tpl page)
+// ==========================================================================
+.topic-item, .topics li, [component="category/topic"] {
+	display: flex !important;
+	flex-direction: row !important;
+	align-items: center !important;
+	padding: 6px 12px !important;
+	margin: 0 !important;
+	border-bottom: 1px solid $border-light !important;
+	background-color: $row-main !important;
+	box-shadow: none !important;
+
+	&:nth-child(even) {
+		background-color: $row-alt !important;
+	}
+
+	&:hover {
+		background-color: $row-hover !important;
+		transform: none !important;
+		box-shadow: none !important;
+	}
+}
+
+.topic-list, [component="category"] .topic-list {
+	border: 1px solid $border !important;
+	overflow: hidden !important;
+}
+
+// ==========================================================================
+// SELECTION / SCROLLBAR
+// ==========================================================================
+::selection { background-color: #3399ff; color: #fff; }
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #f0f0f0; }
+::-webkit-scrollbar-thumb { background: #999; }
+::-webkit-scrollbar-thumb:hover { background: #777; }
+
+// ==========================================================================
+// FOCUS / ACCESSIBILITY
+// ==========================================================================
+button:focus-visible, a:focus-visible, input:focus-visible {
+	outline: 2px solid $text-link;
+	outline-offset: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	* { transition-duration: 0s !important; animation-duration: 0s !important; }
+}
+
+// ==========================================================================
+// RESPONSIVE
+// ==========================================================================
+@media (max-width: 768px) {
+	.vb-topnav-inner {
+		flex-wrap: wrap;
+		height: auto;
+		padding: 4px 8px;
+	}
+
+	.vb-nav-links {
+		order: 3;
+		width: 100%;
+		overflow-x: auto;
+		padding: 4px 0;
+		gap: 0;
+	}
+
+	.vb-nav-right {
+		order: 2;
+		border-left: none;
+		padding-left: 0;
+	}
+
+	.vb-search-input {
+		width: 100px;
+	}
+
+	.vb-col-stats {
+		display: none;
+	}
+
+	.vb-col-lastpost {
+		display: none;
+	}
+
+	.vb-col-forum {
+		flex: 1 1 100%;
+	}
+}
